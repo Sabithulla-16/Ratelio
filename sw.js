@@ -48,7 +48,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
 
   // 🔹 API: network-first
-  if (url.origin === "https://api.frankfurter.app") {
+  if (url.origin === "https://api.frankfurter.dev") {
     event.respondWith(
       fetch(request)
         .then(response => {

@@ -137,7 +137,7 @@ async function loadCurrencies() {
   try {
     loader.classList.add("active"); // show while loading
 
-    const res = await fetch("https://api.frankfurter.app/currencies");
+    const res = await fetch("https://api.frankfurter.dev/v1/currencies");
     currencies = await res.json();
 
     let optionsHTML = "";
@@ -253,7 +253,7 @@ async function preCacheBaseRates() {
   if (!navigator.onLine) return;
 
   try {
-    const res = await fetch("https://api.frankfurter.app/latest");
+    const res = await fetch("https://api.frankfurter.dev/v1/latest");
     const data = await res.json();
 
     Object.entries(data.rates).forEach(([currency, rate]) => {
@@ -369,7 +369,7 @@ async function convertCurrency() {
     if (from === "EUR") {
       // EUR → other
       const res = await fetch(
-        `https://api.frankfurter.app/latest?from=EUR&to=${to}`,
+        `https://api.frankfurter.dev/v1/latest?from=EUR&to=${to}`,
         { signal }
       );
       const data = await res.json();
@@ -378,7 +378,7 @@ async function convertCurrency() {
     } else if (to === "EUR") {
       // other → EUR
       const res = await fetch(
-        `https://api.frankfurter.app/latest?from=${from}&to=EUR`,
+        `https://api.frankfurter.dev/v1/latest?from=${from}&to=EUR`,
         { signal }
       );
       const data = await res.json();
@@ -387,13 +387,13 @@ async function convertCurrency() {
     } else {
       // other → EUR → other
       const res1 = await fetch(
-        `https://api.frankfurter.app/latest?from=${from}&to=EUR`,
+        `https://api.frankfurter.dev/v1/latest?from=${from}&to=EUR`,
         { signal }
       );
       const data1 = await res1.json();
 
       const res2 = await fetch(
-        `https://api.frankfurter.app/latest?from=EUR&to=${to}`,
+        `https://api.frankfurter.dev/v1/latest?from=EUR&to=${to}`,
         { signal }
       );
       const data2 = await res2.json();
