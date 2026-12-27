@@ -19,15 +19,21 @@
   <img src="https://img.shields.io/badge/Data-Frankfurter%20API%20v2-0891B2?style=flat-square" alt="Frankfurter API v2" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/Sabithulla-16/Currency-Converter/releases/latest">
+    <img src="https://img.shields.io/badge/⬇_Download_Latest_APK-Ratelio_v1.0.0-0891B2?style=for-the-badge&logo=android&logoColor=white" alt="Download Ratelio APK" />
+  </a>
+</p>
+
 ---
 
 ## About
 
-**Ratelio** is designed as a fast, lightweight fintech utility with a **Graphite & Cyan** visual identity across both Light and Dark themes. All preferences, favorites, watchlists, and cached exchange rates stay on the user's device — no account, backend, or cloud sync required.
+**Ratelio** is designed as a fast, lightweight fintech utility supporting both Light and Dark themes (plus System mode). All preferences, favorites, watchlists, and cached exchange rates stay entirely on the user's device — no account, backend, or cloud sync required.
 
 ### Key Features
 
-- **Instant Currency Converter** — Enter any decimal or large amount, swap currencies with one tap, copy or share formatted conversion details, and view honest rate publication date vs. cache status (`Updated`, `Cached`, `Offline`).
+- **Instant Currency Converter** — Enter any decimal or large amount, swap currencies with one tap, copy or share formatted conversion details, and view rate publication date vs. cache status (`Updated`, `Cached`, `Offline`).
 - **Shared Currency Selector** — Search by currency name, ISO code, or country keywords. Star any currency to build your own **Favorites** list (starts empty), plus **Recently Used** and **All Currencies**.
 - **Interactive Rate Charts** — Explore historical reference rates across `1W`, `1M`, `3M`, `1Y`, `5Y`, and `MAX` ranges with touch inspection, `START` / `HIGH` / `LOW` stats, race-free loading indicators, and no fabricated weekend/holiday values.
 - **Direct PDF History Export** — Export the currently selected chart range as a branded Ratelio PDF report containing summary statistics and the full historical observations table, saved directly to `Downloads`.
@@ -63,63 +69,50 @@ flowchart TD
 ```text
 lib/
 ├── data/
-│   └── app_database.dart           # Drift SQLite schema & queries
+│   └── app_database.dart             # Drift SQLite schema & queries
 ├── models/
-│   ├── currency.dart               # Currency metadata, flags & search keywords
-│   ├── rate_observation.dart       # Rates, snapshots, CacheStatus & TimeRange
-│   └── watchlist_pair.dart         # Watchlist item & % change calculation
+│   ├── currency.dart                 # Currency metadata, flags & search keywords
+│   ├── rate_observation.dart         # Rates, snapshots, CacheStatus & TimeRange
+│   └── watchlist_pair.dart           # Watchlist item & % change calculation
 ├── screens/
-│   ├── converter_screen.dart       # Screen 01: Converter (Home)
+│   ├── converter_screen.dart         # Screen 01: Converter (Home)
 │   ├── currency_selector_screen.dart # Screen 02: Shared Currency Selector
-│   ├── rate_chart_screen.dart      # Screen 03: Historical Rate Chart + PDF Export
-│   ├── watchlist_screen.dart       # Screen 04: Watchlist + Edit Mode
-│   ├── settings_screen.dart        # Screen 05: Theme, Defaults, Precision & Clear Data
-│   └── splash_screen.dart          # 2-second Ratelio splash screen
+│   ├── rate_chart_screen.dart        # Screen 03: Historical Rate Chart + PDF Export
+│   ├── watchlist_screen.dart         # Screen 04: Watchlist + Edit Mode
+│   ├── settings_screen.dart          # Screen 05: Theme, Defaults, Precision & Clear Data
+│   └── splash_screen.dart            # 2-second Ratelio splash screen
 ├── services/
-│   ├── frankfurter_api.dart        # Frankfurter API v2 client
-│   ├── chart_pdf_exporter.dart     # Branded PDF report builder
-│   ├── pdf_saver.dart              # Conditional platform saver entrypoint
-│   ├── pdf_saver_io.dart           # Direct save to Downloads on Android/Desktop
-│   ├── pdf_saver_web.dart          # Direct browser Blob download on Web
-│   └── pdf_saver_stub.dart         # Fallback stub
+│   ├── frankfurter_api.dart          # Frankfurter API v2 client
+│   ├── chart_pdf_exporter.dart       # Branded PDF report builder
+│   ├── pdf_saver.dart                # Conditional platform saver entrypoint
+│   ├── pdf_saver_io.dart             # Direct save to Downloads on Android/Desktop
+│   ├── pdf_saver_web.dart            # Direct browser Blob download on Web
+│   └── pdf_saver_stub.dart           # Fallback stub
 ├── state/
-│   └── app_state.dart              # App-wide ChangeNotifier controller
+│   └── app_state.dart                # App-wide ChangeNotifier controller
 ├── theme/
-│   └── ratelio_theme.dart          # Graphite & Cyan Light/Dark ThemeData
+│   └── ratelio_theme.dart            # Light/Dark ThemeData
 ├── utils/
-│   └── formatters.dart             # Amount, rate precision, date & % formatters
+│   └── formatters.dart               # Amount, rate precision, date & % formatters
 ├── widgets/
-│   ├── app_bottom_nav.dart         # 4-tab bottom navigation bar
-│   ├── currency_flag.dart          # Flag emojis + globe fallback for non-country codes
-│   ├── ratelio_logo.dart           # Light/Dark transparent logo widget
-│   ├── rate_status_badge.dart      # Updated / Cached / Offline badge
-│   ├── skeleton_box.dart           # Pulsing loading skeleton placeholder
-│   └── sparkline.dart              # Mini trendline CustomPainter
-└── main.dart                       # App entrypoint, SplashGate & PopScope navigation
+│   ├── app_bottom_nav.dart           # 4-tab bottom navigation bar
+│   ├── currency_flag.dart            # Flag emojis + globe fallback for non-country codes
+│   ├── ratelio_logo.dart             # Light/Dark transparent logo widget
+│   ├── rate_status_badge.dart        # Updated / Cached / Offline badge
+│   ├── skeleton_box.dart             # Pulsing loading skeleton placeholder
+│   └── sparkline.dart                # Mini trendline CustomPainter
+└── main.dart                         # App entrypoint, SplashGate & PopScope navigation
 ```
-
----
-
-## Design System
-
-Built with the **Graphite & Cyan** palette and **Inter** typography (`tabularFigures()` on all numbers). See [DESIGN.md](DESIGN.md) and [SPEC.md](SPEC.md) for the complete tokens and specification.
-
-| Role | Light Theme | Dark Theme |
-|---|---|---|
-| Background | `#F4F6F8` | `#101820` |
-| Surface | `#FFFFFF` | `#1B2732` |
-| Primary Cyan | `#0891B2` | `#22B8D1` |
-| Secondary Cyan | `#CFFAFE` | `#164653` |
-| Primary Text | `#202B36` | `#F1F5F9` |
-| Secondary Text | `#718096` | `#9BAAB8` |
-| Border | `#E2E8F0` | `#344452` |
-| Positive / Negative | `#16A34A` / `#DC2626` | `#34D399` / `#FB7185` |
 
 ---
 
 ## Download APKs
 
-Download the latest Android release APKs from the [Releases](https://github.com/Sabithulla-16/Currency-Converter/releases/latest) page:
+<p align="center">
+  <a href="https://github.com/Sabithulla-16/Currency-Converter/releases/latest">
+    <img src="https://img.shields.io/badge/GitHub_Releases-Download_APK-0891B2?style=for-the-badge&logo=github&logoColor=white" alt="Download from GitHub Releases" />
+  </a>
+</p>
 
 | Architecture | File | Size | Best For |
 |---|---|---|---|
@@ -146,4 +139,40 @@ flutter run -d chrome
 flutter build apk --release --split-per-abi
 ```
 
-*(Exchange rate data provided by the [Frankfurter API](https://frankfurter.dev). Reference rates are informational and not live bank/exchange quotes.)*
+---
+
+## More Details
+
+### Tech Stack
+- **Framework:** Flutter 3.41 & Dart 3.11
+- **State Management:** `provider` (`ChangeNotifier`)
+- **Networking:** `http` + `connectivity_plus`
+- **Local Database:** `drift` + `drift_flutter` (SQLite on Android/Desktop, `sqlite3.wasm` on Web)
+- **Charts & PDF:** `fl_chart`, `pdf`, `printing`, `path_provider`, `web`
+- **Utilities:** `intl`, `share_plus`, `url_launcher`, `google_fonts`
+
+### Offline Behaviour & Rate Accuracy
+- **Reference Rates:** Exchange rates come from the [Frankfurter API](https://frankfurter.dev) (v2). They are reference rates for informational use, not live bank, remittance, or cash-exchange quotes.
+- **Historical Data:** Weekends and market holidays may not have observations — Ratelio plots only actual observations returned by the provider without inventing missing days.
+- **Multi-Country Currencies:** Shared currencies like `XAF`, `XCD`, `XOF`, `XDR`, and deprecated `ANG` display a clean globe icon rather than a broken flag emoji; `XPF` and `XCG` display representative territory flags (`🇵🇫`, `🇨🇼`).
+- **Separate Timestamps:** Every saved rate stores its **publication date** separately from the **fetch timestamp** and **cache status** (`Updated`, `Cached`, `Offline`), so saved rates are never presented as live.
+
+### Privacy & Local Data
+- **Zero tracking, zero accounts, zero cloud sync.**
+- Your currency catalog, cached rates, watchlist, favorite currencies, recent pairs, and settings are stored strictly on your device.
+- Use **Settings → Clear saved data** at any time to permanently wipe all locally stored data and restore defaults.
+
+### Troubleshooting
+- **Gradle download timeout on Windows IPv6 networks:** Prefix Android builds with:
+  ```powershell
+  $env:JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true"
+  flutter build apk --release --split-per-abi
+  ```
+- **First-run empty lists:** Watchlist, Favorites, and Recent conversions intentionally start empty so you customize them to your own needs.
+- **Android sideloading:** Release APKs built locally use debug signing by default for easy device testing. For Google Play publishing, configure a release upload keystore in `android/app/build.gradle.kts`.
+
+---
+
+<p align="center">
+  Made with Flutter • Data powered by <a href="https://frankfurter.dev">Frankfurter API</a>
+</p>
