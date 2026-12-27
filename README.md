@@ -171,7 +171,7 @@ flutter build apk --release --split-per-abi
 
 ## Developer
 
-**Mohammed Sabithulla Sharieff** — [@Sabithulla-16](https://github.com/Sabithulla-16)
+[@Sabithulla-16](https://github.com/Sabithulla-16)
 
 ---
 
