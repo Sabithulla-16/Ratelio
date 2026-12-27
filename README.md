@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sabithulla-16/Currency-Converter/releases/latest">
+  <a href="https://github.com/Sabithulla-16/Ratelio/releases/latest">
     <img src="https://img.shields.io/badge/Release-v1.0.0-0891B2?style=flat-square" alt="Release v1.0.0" />
   </a>
   <img src="https://img.shields.io/badge/Flutter-3.41-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter 3.41" />
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sabithulla-16/Currency-Converter/releases/latest">
+  <a href="https://github.com/Sabithulla-16/Ratelio/releases/latest">
     <img src="https://img.shields.io/badge/⬇_Download_Latest_APK-Ratelio_v1.0.0-0891B2?style=for-the-badge&logo=android&logoColor=white" alt="Download Ratelio APK" />
   </a>
 </p>
@@ -108,17 +108,13 @@ lib/
 
 ## Download APKs
 
-<p align="center">
-  <a href="https://github.com/Sabithulla-16/Currency-Converter/releases/latest">
-    <img src="https://img.shields.io/badge/GitHub_Releases-Download_APK-0891B2?style=for-the-badge&logo=github&logoColor=white" alt="Download from GitHub Releases" />
-  </a>
-</p>
+Choose the APK that matches your Android device:
 
-| Architecture | File | Size | Best For |
+| Architecture | Size | Best For | Download |
 |---|---|---|---|
-| **ARM64** *(recommended)* | `app-arm64-v8a-release.apk` | ~20.9 MB | Modern Android phones |
-| **ARMv7** | `app-armeabi-v7a-release.apk` | ~18.9 MB | Older 32-bit Android devices |
-| **x86_64** | `app-x86_64-release.apk` | ~22.3 MB | Emulators & Chromebooks |
+| **ARM64** *(recommended)* | ~20.9 MB | Modern Android phones | [Download ARM64](https://github.com/Sabithulla-16/Ratelio/releases/latest/download/app-arm64-v8a-release.apk) |
+| **ARMv7** | ~18.9 MB | Older 32-bit Android devices | [Download ARMv7](https://github.com/Sabithulla-16/Ratelio/releases/latest/download/app-armeabi-v7a-release.apk) |
+| **x86_64** | ~22.3 MB | Emulators & Chromebooks | [Download x86_64](https://github.com/Sabithulla-16/Ratelio/releases/latest/download/app-x86_64-release.apk) |
 
 ---
 
@@ -170,6 +166,12 @@ flutter build apk --release --split-per-abi
   ```
 - **First-run empty lists:** Watchlist, Favorites, and Recent conversions intentionally start empty so you customize them to your own needs.
 - **Android sideloading:** Release APKs built locally use debug signing by default for easy device testing. For Google Play publishing, configure a release upload keystore in `android/app/build.gradle.kts`.
+
+---
+
+## Developer
+
+**Mohammed Sabithulla Sharieff** — [@Sabithulla-16](https://github.com/Sabithulla-16)
 
 ---
 
